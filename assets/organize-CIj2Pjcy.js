@@ -1,0 +1,3 @@
+var e=/^\s*(?:[•☐✓\-–—*]|\d{1,2}[.)])\s+/,t=t=>t.split(`
+`).map(t=>t.replace(e,``).trim()).filter(Boolean),n=e=>e.length>1?e.map(e=>`• ${e}`).join(`
+`):e[0]??``;function r(e,t){let n=Object.fromEntries(e.sections.map(e=>[e.id,[...e.points]]));return e.rest.length&&(n[t]=[...n[t]??[],...e.rest]),n}var i=(e,t)=>e.length===t.length&&e.every((e,n)=>e.id===t[n].id&&e.text.trim()===t[n].text.trim());function a(e,t,n){let r=[...e];return t.map(e=>{let t=r.findIndex(t=>t.text.trim()===e);return t>=0?r.splice(t,1)[0]:n(e)})}export{t as a,i,a as n,r,n as t};
